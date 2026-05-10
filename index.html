@@ -1,0 +1,110 @@
+ALGORITHM somme_elements_distincts
+VAR
+    A, B : ARRAY OF INTEGER
+    i, j : INTEGER
+    found : BOOLEAN
+    somme : INTEGER := 0
+
+BEGIN
+    // Parcours de A
+    FOR i FROM 0 TO A.length - 1 DO
+        found := FALSE
+
+        FOR j FROM 0 TO B.length - 1 DO
+            IF A[i] = B[j] THEN
+                found := TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            somme := somme + A[i]
+        END_IF
+    END_FOR
+
+    // Parcours de B
+    FOR i FROM 0 TO B.length - 1 DO
+        found := FALSE
+
+        FOR j FROM 0 TO A.length - 1 DO
+            IF B[i] = A[j] THEN
+                found := TRUE
+            END_IF
+        END_FOR
+
+        IF found = FALSE THEN
+            somme := somme + B[i]
+        END_IF
+    END_FOR
+
+    Write(somme)
+END
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+PROCEDURE dot_product(VAR v1, v2 : ARRAY OF INTEGER; VAR ps : INTEGER)
+VAR
+    i : INTEGER
+BEGIN
+    ps := 0
+
+    FOR i FROM 0 TO v1.length - 1 DO
+        ps := ps + (v1[i] * v2[i])
+    END_FOR
+END_PROCEDURE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ALGORITHM orthogonaux_procedure
+VAR
+    v1, v2 : ARRAY OF INTEGER
+    ps : INTEGER
+    n, i : INTEGER
+
+BEGIN
+    FOR i FROM 1 TO n DO
+        Read(v1, v2)
+
+        CALL dot_product(v1, v2, ps)
+
+        IF ps = 0 THEN
+            Write("Orthogonaux")
+        ELSE
+            Write("Non orthogonaux")
+        END_IF
+    END_FOR
+END
